@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ilha do Farol 2026</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="overlay"></div>
+
+    <!-- Slideshow background -->
+    <div id="slideshow">
+      <div class="slide active"></div>
+      <div class="slide"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+      <header>
+        <h1>Ilha do Farol</h1>
+        <p class="subtitle">Verão 2026</p>
+      </header>
+
+      <div class="countdown-container">
+        <div id="countdown" class="countdown">
+          <div class="time-block">
+            <span id="days" class="time-value">--</span>
+            <span class="time-unit">dias</span>
+          </div>
+          <div class="time-block">
+            <span id="hours" class="time-value">--</span>
+            <span class="time-unit">horas</span>
+          </div>
+          <div class="time-block">
+            <span id="minutes" class="time-value">--</span>
+            <span class="time-unit">minutos</span>
+          </div>
+          <div class="time-block">
+            <span id="seconds" class="time-value">--</span>
+            <span class="time-unit">segundos</span>
+          </div>
+        </div>
+        <p class="date-text">4 de Junho de 2026</p>
+      </div>
+
+      <div class="gallery-section">
+        <h2>Memórias 2025</h2>
+        <div class="photo-counter">
+          <span id="photo-current">1</span> / <span id="photo-total">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Audio button -->
+    <button id="audio-btn" class="audio-btn" aria-label="Tocar música">
+      <svg
+        id="icon-muted"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+      <svg
+        id="icon-playing"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        style="display: none"
+      >
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path d="M19.07 4.93a10 10 0 010 14.14" />
+        <path d="M15.54 8.46a5 5 0 010 7.07" />
+      </svg>
+    </button>
+
+    <audio id="bg-music" loop preload="auto">
+      <source src="musica.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script src="script.js"></script>
+  </body>
+</html>
