@@ -260,3 +260,107 @@ footer p {
         padding: 1.5rem 1rem;
     }
 }
+
+/* 2027 roda de samba */
+:root {
+    --samba-amber: #f2bd62;
+    --samba-cream: #fff1d8;
+    --samba-green: #8bc28d;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #17100c;
+}
+
+.overlay {
+    background:
+        radial-gradient(ellipse at 50% 10%, rgba(242, 189, 98, .24), transparent 38%),
+        radial-gradient(ellipse at 0% 66%, rgba(40, 100, 62, .2), transparent 42%),
+        linear-gradient(180deg, rgba(28, 17, 14, .44), rgba(27, 16, 13, .58) 48%, rgba(15, 10, 9, .84));
+}
+
+.content { justify-content: flex-start; padding-top: clamp(2rem, 6vh, 4rem); padding-bottom: 4rem; }
+.content::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: .65rem;
+    left: 50%;
+    width: min(34rem, 86vw);
+    height: 24px;
+    transform: translateX(-50%);
+    background:
+        radial-gradient(circle at 8% 72%, #ffe1a0 0 3px, rgba(223,160,67,.85) 4px 5px, transparent 7px),
+        radial-gradient(circle at 22% 43%, #ffe1a0 0 3px, rgba(223,160,67,.85) 4px 5px, transparent 7px),
+        radial-gradient(circle at 36% 26%, #ffe1a0 0 3px, rgba(223,160,67,.85) 4px 5px, transparent 7px),
+        radial-gradient(circle at 50% 20%, #ffe1a0 0 3px, rgba(223,160,67,.85) 4px 5px, transparent 7px),
+        radial-gradient(circle at 64% 26%, #ffe1a0 0 3px, rgba(223,160,67,.85) 4px 5px, transparent 7px),
+        radial-gradient(circle at 78% 43%, #ffe1a0 0 3px, rgba(223,160,67,.85) 4px 5px, transparent 7px),
+        radial-gradient(circle at 92% 72%, #ffe1a0 0 3px, rgba(223,160,67,.85) 4px 5px, transparent 7px),
+        linear-gradient(178deg, transparent 40%, rgba(242,189,98,.66) 46%, transparent 52%);
+    filter: drop-shadow(0 0 5px rgba(255,213,132,.48));
+    opacity: .8;
+    pointer-events: none;
+}
+header { margin-bottom: clamp(1.2rem, 3vh, 2rem); }
+h1, .gallery-section h2 {
+    font-family: 'Outfit', sans-serif;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: .06em;
+}
+h1 {
+    color: var(--samba-cream);
+    text-shadow: 0 3px 22px rgba(12, 8, 5, .62), 0 0 26px rgba(242, 189, 98, .3);
+}
+.subtitle {
+    display: inline-block;
+    margin-top: .8rem;
+    padding: .48rem 1rem;
+    border: 1px solid rgba(242, 189, 98, .42);
+    border-radius: 999px;
+    background: rgba(32, 63, 39, .74);
+    color: var(--samba-cream);
+    font-weight: 700;
+    font-size: clamp(.85rem, 2.2vw, 1.05rem);
+    letter-spacing: .18em;
+    text-shadow: 0 2px 12px rgba(0,0,0,.4);
+}
+.countdown-container { margin-top: clamp(2rem, 6vh, 3.5rem); margin-bottom: 2rem; }
+.time-block {
+    min-width: 104px;
+    border-radius: 12px;
+    background: rgba(31, 25, 18, .72);
+    border: 1px solid rgba(242, 189, 98, .34);
+    box-shadow: inset 0 0 20px rgba(255,255,255,.04), 0 8px 26px rgba(9, 8, 5, .18);
+}
+.time-value {
+    background: linear-gradient(135deg, var(--samba-cream) 8%, var(--samba-amber) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: drop-shadow(0 2px 8px rgba(242,189,98,.24));
+}
+.time-unit { color: rgba(255,241,216,.76); letter-spacing: .2em; }
+.date-text { color: var(--samba-cream); text-transform: uppercase; letter-spacing: .18em; font-weight: 600; }
+.gallery-section h2 { color: var(--samba-cream); text-shadow: 0 2px 18px rgba(30,14,9,.65); }
+.photo-counter { color: rgba(255,241,216,.74); }
+
+.audio-btn {
+    background: rgba(34, 64, 42, .84);
+    border-color: rgba(242,189,98,.56);
+    color: var(--samba-cream);
+    box-shadow: 0 6px 20px rgba(13, 9, 6, .32);
+}
+.audio-btn.playing { color: var(--samba-amber); border-color: var(--samba-amber); box-shadow: 0 0 20px rgba(242,189,98,.38); }
+
+@media (max-width: 600px) {
+    .content { padding-inline: 1rem; padding-bottom: 5rem; }
+    .countdown { gap: .55rem; }
+    .time-block { min-width: 72px; padding: .8rem .65rem; }
+    .time-unit { letter-spacing: .1em; font-size: .66rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
