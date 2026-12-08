@@ -82,7 +82,7 @@ let photoOrderPosition = 0;
 let photosSeenThisRound = 1;
 let slideTimer = null;
 let beatSyncActive = false;
-const MUSIC_BPM = 123;
+const MUSIC_BPM = 104;
 const BEATS_PER_PHOTO = 4;
 
 function shufflePhotos() {
@@ -156,17 +156,23 @@ function initAudio() {
 
     function startBeatSync() {
         if (beatSyncTimer) clearInterval(beatSyncTimer);
-        lastPhotoBar = Math.floor(audio.currentTime / secondsPerPhoto);
+        let previousAudioTime = audio.currentTime;
+        lastPhotoBar = Math.floor(previousAudioTime / secondsPerPhoto);
         beatSyncActive = true;
 
-        // Read the audio element's playback clock so the sound stays on its native output path.
+        // Follow the audio element's clock without rerouting its sound output.
         beatSyncTimer = setInterval(() => {
             if (audio.paused || audio.ended) return;
-            const currentBar = Math.floor(audio.currentTime / secondsPerPhoto);
+            const currentTime = audio.currentTime;
+            const currentBar = Math.floor(currentTime / secondsPerPhoto);
+
+            // The track loops; re-anchor the photo sequence when playback returns to its start.
+            if (currentTime < previousAudioTime - 0.5) lastPhotoBar = -1;
             if (currentBar > lastPhotoBar) {
                 lastPhotoBar = currentBar;
                 advancePhoto();
             }
+            previousAudioTime = currentTime;
         }, 80);
     }
 
